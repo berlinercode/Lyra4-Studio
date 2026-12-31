@@ -1,0 +1,10 @@
+{
+  "name": "Remix Lyria 4 Playground",
+  "description": "Make full songs with Lyria 4, then extend, restyle, translate and edit them turn by turn.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://fonts.gstatic.com; media-src 'self' blob: data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Lyria 4 Studio 2.0 – KI-DAW &amp; Musikstudio</title>
+  <meta name="description" content="Komponiere ganze Songs mit Lyria 4 auf Deutsch, isoliere KI-Stems als Einzelspuren und mische dein Arrangement mit echten Studio-Effekten.">
+  <meta property="og:title" content="Lyria 4 Studio 2.0 – KI-DAW &amp; Musikstudio">
+  <meta property="og:description" content="Komponiere ganze Songs mit Lyria 4 auf Deutsch, isoliere KI-Stems als Einzelspuren und mische dein Arrangement mit echten Studio-Effekten.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&amp;display=block">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <div class="studio-app" id="app">
+    <header class="studio-header" id="studioHeader">
+      <div class="header-brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="studioMarkGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f59e0b"/>
+              <stop offset="0.55" stop-color="#f97316"/>
+              <stop offset="1" stop-color="#fbbf24"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#studioMarkGrad)">
+            <rect x="2.5" y="9" width="3" height="6" rx="1.5"/>
+            <rect x="7.5" y="5" width="3" height="14" rx="1.5"/>
+            <rect x="12.5" y="2" width="3" height="20" rx="1.5"/>
+            <rect x="17.5" y="7" width="3" height="10" rx="1.5"/>
+          </g>
+        </svg>
+        <span class="brand-name">Lyria Studio</span>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <span class="project-title" id="projectTitle" title="Aktuelles Projekt">Unbenanntes Projekt</span>
+      </div>
+
+      <div class="transport-deck" id="transportDeck" role="region" aria-label="Transportsteuerung">
+        <div class="transport-group">
+          <button class="t-btn" id="btnRewind" type="button" aria-label="Zum Anfang springen (Pos1)" title="Zum Anfang (Pos1)">
+            <span class="icon sm" aria-hidden="true">skip_previous</span>
+          </button>
+          <button class="t-btn" id="btnStop" type="button" aria-label="Stopp" title="Stopp">
+            <span class="icon sm fill" aria-hidden="true">stop</span>
+          </button>
+          <button class="t-btn play-btn" id="btnPlay" type="button" aria-label="Wiedergabe / Pause (Leertaste)" title="Wiedergabe / Pause (Leertaste)">
+            <span class="icon fill" aria-hidden="true">play_arrow</span>
+          </button>
+          <button class="t-btn" id="btnLoop" type="button" aria-label="Loop umschalten (L)" title="Schleife ein/aus (L)" aria-pressed="false">
+            <span class="icon sm" aria-hidden="true">repeat</span>
+          </button>
+        </div>
+
+        <div class="clock-readout" id="clockReadout" title="Aktuelle Position (Zeit und Takt)">
+          <span class="clock-time mono" id="clockTime">0:00.0</span>
+          <span class="clock-sep" aria-hidden="true">|</span>
+          <span class="clock-bar mono" id="clockBar">Takt 1.1</span>
+        </div>
+
+        <div class="tempo-group">
+          <label class="tempo-box" title="Projekt-Tempo in BPM">
+            <input class="tempo-input mono" id="bpmInput" type="number" min="40" max="220" step="1" value="120" aria-label="Tempo in BPM">
+            <span class="tempo-unit">BPM</span>
+          </label>
+          <button class="t-btn" id="btnMetronome" type="button" aria-label="Metronom ein/aus" title="Metronom" aria-pressed="false">
+            <span class="icon sm" aria-hidden="true">av_timer</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn primary export-btn" id="exportMixBtn" type="button" disabled title="Fertigen Multi-Track-Mixdown als WAV exportieren">
+          <span class="icon xs" aria-hidden="true">download</span>
+          <span class="lbl">Mixdown WAV</span>
+        </button>
+        <button class="btn-icon" id="getCodeBtn" type="button" aria-label="API-Code anzeigen" title="API-Code anzeigen" aria-haspopup="dialog">
+          <span class="icon sm" aria-hidden="true">code</span>
+        </button>
+        <button class="btn-icon" id="newBtn" type="button" aria-label="Neues Projekt" title="Neues Projekt">
+          <span class="icon sm" aria-hidden="true">add</span>
+        </button>
+        <button class="btn-icon" id="themeBtn" type="button" aria-label="Hellen Modus aktivieren" title="Design wechseln">
+          <span class="icon sm" aria-hidden="true">light_mode</span>
+        </button>
+        <button class="btn-icon" id="settingsBtn" type="button" aria-label="Studio-Inspector ein-/ausblenden" title="Studio-Inspector" aria-controls="inspector" aria-expanded="true">
+          <span class="icon sm" aria-hidden="true">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="studio-body">
+      <div class="daw-main">
+        <section class="arrangement-stage" id="arrangementStage" aria-label="Arrangement und Spuren"></section>
+
+        <section class="mixer-rack" id="mixerRack" aria-label="Mixer und Effekte"></section>
+
+        <div class="composer-dock" id="composerDock">
+          <div class="prompt-box" id="promptBox"></div>
+          <div class="dock-note" id="dockNote"></div>
+        </div>
+      </div>
+
+      <div class="scrim inspector-scrim hidden" id="settingsScrim"></div>
+      <aside class="inspector" id="inspector" aria-label="Studio-Inspector"></aside>
+    </div>
+  </div>
+
+  <input type="file" id="filePicker" accept="audio/wav,audio/x-wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/ogg,audio/webm,audio/flac,.wav,.mp3,.m4a,.ogg,.flac" hidden>
+  <input type="file" id="trackFilePicker" accept="audio/wav,audio/x-wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/ogg,audio/webm,audio/flac,.wav,.mp3,.m4a,.ogg,.flac" hidden>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="js/ui.js"></script>
+  <script src="js/songplan.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/starters.js"></script>
+  <script src="js/code.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/daw.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
